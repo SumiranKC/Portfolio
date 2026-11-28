@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: publish-portfolio
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -35,3 +39,28 @@ jobs:
 
       - name: Build website
         run: npm run build
+
+      - name: Publish build to deploy branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin deploy
+
+          deploy_dir="$(mktemp -d)"
+          git worktree add --detach "$deploy_dir" origin/deploy
+
+          rsync -a --delete --exclude='.git' dist/ "$deploy_dir/"
+
+          git -C "$deploy_dir" add --all
+
+          if git -C "$deploy_dir" diff --cached --quiet; then
+            echo "Build is unchanged; nothing to publish."
+            exit 0
+          fi
+
+          git -C "$deploy_dir" commit -m "Deploy build from ${GITHUB_SHA}"
+          git -C "$deploy_dir" push origin HEAD:deploy
