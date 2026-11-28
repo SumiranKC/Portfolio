@@ -14,13 +14,141 @@
 
   "navigation": {
     "links": [
-      { "label": "Work", "href": "#work" },
-      { "label": "About", "href": "#about" },
-      { "label": "Experience", "href": "#experience" },
-      { "label": "Education", "href": "#education" },
-      { "label": "Contact", "href": "#contact" }
+      { "label": "Work", "href": "/work" },
+      { "label": "About", "href": "/about" },
+      { "label": "Experience", "href": "/experience" },
+      { "label": "Education", "href": "/education" }
     ],
-    "cta": { "label": "Let’s talk", "href": "#contact" }
+    "cta": { "label": "Let’s talk", "href": "/contact" }
+  },
+
+  "pages": {
+    "about": {
+      "title": "About",
+      "hero": {
+        "kicker": "Developer & designer · Melbourne",
+        "heading": [["About", { "text": ".", "style": "highlight" }]]
+      },
+      "explore": {
+        "eyebrow": "Explore more",
+        "heading": [["There’s more ", { "text": "to the story.", "style": "emphasis" }]],
+        "items": [
+          {
+            "source": "education",
+            "label": "Education",
+            "description": "A Bachelor of IT and a Master of AI: the foundations behind the work.",
+            "href": "/education"
+          },
+          {
+            "source": "experience",
+            "label": "Experience",
+            "description": "From a first internship to building AI products today.",
+            "href": "/experience"
+          },
+          {
+            "source": "projects",
+            "label": "Projects",
+            "description": "Selected work across web development, graphic design and AI.",
+            "href": "/work"
+          }
+        ]
+      }
+    },
+    "work": {
+      "title": "Work",
+      "hero": {
+        "kicker": "Selected projects · 2019 — today",
+        "heading": [["Work", { "text": ".", "style": "highlight" }]]
+      },
+      "explore": {
+        "eyebrow": "Explore more",
+        "heading": [["The story ", { "text": "behind the work.", "style": "emphasis" }]],
+        "items": [
+          {
+            "source": "education",
+            "label": "Education",
+            "description": "The degrees and certifications behind these projects.",
+            "href": "/education"
+          },
+          {
+            "source": "experience",
+            "label": "Experience",
+            "description": "The roles where this kind of work was shaped and shipped.",
+            "href": "/experience"
+          }
+        ]
+      }
+    },
+    "experience": {
+      "title": "Experience",
+      "hero": {
+        "kicker": "Work history · Melbourne",
+        "heading": [["Experience", { "text": ".", "style": "highlight" }]]
+      },
+      "focusLabel": "Focus areas",
+      "references": {
+        "eyebrow": "References",
+        "heading": ["References available", { "text": "on request.", "style": "emphasis" }],
+        "text": "Referrals and references for any of the roles above can be provided on request. Get in touch and I’ll connect you with the right person.",
+        "actionLabel": "Request references",
+        "emailSubject": "Reference request"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "hero": {
+        "kicker": "Degrees & certifications · Melbourne",
+        "heading": [["Education", { "text": ".", "style": "highlight" }]]
+      },
+      "subjectsLabel": "Key subjects"
+    },
+    "contact": {
+      "title": "Contact",
+      "hero": {
+        "kicker": "Let’s talk · Melbourne",
+        "heading": [["Contact", { "text": ".", "style": "highlight" }]]
+      },
+      "connect": {
+        "social": {
+          "eyebrow": "Elsewhere online",
+          "heading": ["Follow", { "text": "the work.", "style": "emphasis" }],
+          "listLabel": "Platforms",
+          "countLabel": "profiles"
+        },
+        "direct": {
+          "eyebrow": "Direct lines",
+          "heading": ["Skip the form,", { "text": "message me.", "style": "emphasis" }],
+          "intro": "Prefer a quick conversation? Reach me directly on WhatsApp Business or Discord for project enquiries, questions, or a casual hello.",
+          "channels": [
+            {
+              "platform": "whatsapp",
+              "label": "WhatsApp Business",
+              "handle": "+61 400 000 000",
+              "description": "Best for project enquiries and quick questions.",
+              "actionLabel": "Start a chat",
+              "url": "https://wa.me/61400000000",
+              "accent": "lime"
+            },
+            {
+              "platform": "discord",
+              "label": "Discord",
+              "handle": "@yourname",
+              "description": "Best for collaborations, communities and creative chats.",
+              "actionLabel": "Send a message",
+              "url": "https://discord.com/",
+              "accent": "blue"
+            }
+          ],
+          "inPerson": {
+            "title": "Based in Melbourne",
+            "text": "I’m based in Melbourne, Australia, and happy to meet in person, whether that’s a coffee in the CBD, a studio visit, or a workshop at your office. Send a note to arrange a time.",
+            "location": "Melbourne, VIC · AEST / AEDT",
+            "actionLabel": "Arrange a meeting",
+            "emailSubject": "Meeting in Melbourne"
+          }
+        }
+      }
+    }
   },
 
   "hero": {
@@ -42,10 +170,21 @@
   ],
 
   "projects": {
-    "eyebrow": "01 / Selected work",
+    "pageHref": "/work",
+    "number": "01",
+    "eyebrow": "Selected work",
     "heading": ["Different tools.", "One point of view."],
     "intro": "A cross-section of web, visual, intelligent, and experimental work. These sample cards are ready to be replaced with your real projects.",
+    "countLabel": "projects",
     "allCategoryLabel": "All",
+    "statusLabels": { "ongoing": "Ongoing", "completed": "Completed" },
+    "preview": {
+      "count": 3,
+      "specializationsLabel": "Specializations",
+      "specializations": ["Web Development", "Graphic Design", "ML / AI"],
+      "showingLabel": "Showing",
+      "viewMoreLabel": "View more"
+    },
     "categories": ["Web Development", "Graphic Design", "ML / AI", "Other"],
     "modal": {
       "noteTitle": "Your case study goes here.",
@@ -58,6 +197,8 @@
         "title": "Commerce, Reimagined",
         "category": "Web Development",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2024,
         "summary": "A fast, accessible storefront concept with thoughtful product discovery and a frictionless checkout flow.",
         "tags": ["React", "Node.js", "UX"],
         "accent": "coral",
@@ -68,6 +209,8 @@
         "title": "Northbound Identity",
         "category": "Graphic Design",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2025,
         "summary": "A flexible brand system built around bold typography, modular layouts, and a confident visual voice.",
         "tags": ["Branding", "Print", "Figma"],
         "accent": "blue",
@@ -78,6 +221,8 @@
         "title": "Vision QC",
         "category": "ML / AI",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2021,
         "summary": "A computer-vision concept that identifies manufacturing defects and surfaces clear quality insights.",
         "tags": ["Python", "PyTorch", "CV"],
         "accent": "lime",
@@ -88,6 +233,7 @@
         "title": "Money, Clearly",
         "category": "Other",
         "type": "Concept / Case study",
+        "completed": false,
         "summary": "A personal-finance product concept that turns complex spending data into calm, actionable guidance.",
         "tags": ["Product", "Research", "Strategy"],
         "accent": "yellow",
@@ -98,6 +244,7 @@
         "title": "Afterdark Festival",
         "category": "Web Development",
         "type": "Concept / Case study",
+        "completed": false,
         "summary": "An immersive event site with kinetic type, responsive schedules, and a playful ticket journey.",
         "tags": ["React", "Motion", "CMS"],
         "accent": "purple",
@@ -108,6 +255,8 @@
         "title": "Signal / Noise",
         "category": "Graphic Design",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2023,
         "summary": "An editorial campaign exploring information overload through layered type and expressive composition.",
         "tags": ["Editorial", "Art Direction", "Adobe"],
         "accent": "pink",
@@ -118,6 +267,8 @@
         "title": "Ask Atlas",
         "category": "ML / AI",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2025,
         "summary": "A retrieval-augmented assistant concept designed to make complex internal knowledge easy to explore.",
         "tags": ["LLM", "RAG", "FastAPI"],
         "accent": "cyan",
@@ -128,6 +279,8 @@
         "title": "Open Components",
         "category": "Other",
         "type": "Concept / Case study",
+        "completed": true,
+        "completionYear": 2024,
         "summary": "A growing collection of inclusive interface patterns, documented for designers and developers alike.",
         "tags": ["Open Source", "A11y", "Systems"],
         "accent": "orange",
@@ -137,7 +290,9 @@
   },
 
   "about": {
-    "eyebrow": "02 / About me",
+    "pageHref": "/about",
+    "number": "02",
+    "eyebrow": "About me",
     "heading": ["Part developer.", "Part designer.", [{ "text": "Fully curious.", "style": "emphasis" }]],
     "paragraphs": [
       "I care about the full shape of an idea: how it works, how it looks, and how it makes someone feel. My practice moves between interfaces, visual identities, and intelligent products.",
@@ -151,6 +306,7 @@
   },
 
   "skills": {
+    "pageHref": "/about",
     "eyebrow": "What I bring",
     "items": [
       { "title": "Build", "description": "React, JavaScript, Node.js, APIs, responsive systems", "icon": "Code2" },
@@ -160,60 +316,121 @@
   },
 
   "experience": {
-    "eyebrow": "03 / Experience",
+    "pageHref": "/experience",
+    "number": "03",
+    "eyebrow": "Experience",
     "heading": ["Where I’ve", "made an impact."],
     "intro": "Three chapters tracing the journey from a first internship to web development and an AI-focused current role.",
     "listLabel": "Work history",
     "countLabel": "roles",
     "items": [
       {
-        "role": "Software Development Intern",
-        "company": "Bright Labs",
-        "location": "Melbourne, AU",
-        "period": "2021 — 2022",
-        "description": "Supported the product team by building reusable interface components, resolving front-end issues, and contributing to quality assurance across responsive web projects."
-      },
-      {
-        "role": "Web Developer",
-        "company": "Pixel & Code Studio",
-        "location": "Melbourne, AU",
-        "period": "2022 — 2024",
-        "description": "Developed accessible React websites, translated design systems into production interfaces, and collaborated with designers and clients from discovery through launch."
-      },
-      {
+        "id": "future-systems",
         "role": "AI / ML Developer",
         "company": "Future Systems",
         "location": "Melbourne, AU",
         "period": "2024 — Present",
-        "description": "Currently designing intelligent product experiences, prototyping machine-learning workflows, and connecting AI capabilities with clear, human-centred interfaces."
+        "type": "Current role",
+        "description": "Currently designing intelligent product experiences, prototyping machine-learning workflows, and connecting AI capabilities with clear, human-centred interfaces.",
+        "focus": ["Intelligent product design", "Machine-learning prototypes", "AI integration", "Human-centred interfaces"],
+        "icon": "BrainCircuit",
+        "accent": "purple"
+      },
+      {
+        "id": "pixel-and-code-studio",
+        "role": "Web Developer",
+        "company": "Pixel & Code Studio",
+        "location": "Melbourne, AU",
+        "period": "2022 — 2024",
+        "type": "Previous role",
+        "description": "Developed accessible React websites, translated design systems into production interfaces, and collaborated with designers and clients from discovery through launch.",
+        "focus": ["React", "Accessibility", "Design systems", "Client collaboration"],
+        "icon": "MonitorSmartphone",
+        "accent": "blue"
+      },
+      {
+        "id": "bright-labs",
+        "role": "Software Development Intern",
+        "company": "Bright Labs",
+        "location": "Melbourne, AU",
+        "period": "2021 — 2022",
+        "type": "Internship",
+        "description": "Supported the product team by building reusable interface components, resolving front-end issues, and contributing to quality assurance across responsive web projects.",
+        "focus": ["Reusable components", "Front-end fixes", "Quality assurance", "Responsive web"],
+        "icon": "Sprout",
+        "accent": "yellow"
       }
     ]
   },
 
   "education": {
-    "eyebrow": "04 / Education",
+    "pageHref": "/education",
+    "number": "04",
+    "eyebrow": "Education",
     "heading": ["Built on strong", "foundations."],
     "intro": "Formal study spanning the practical foundations of information technology and advanced artificial intelligence.",
     "listLabel": "Education history",
     "countLabel": "qualifications",
     "items": [
       {
-        "degree": "Bachelor of Information Technology",
-        "college": "Melbourne Institute of Technology",
-        "period": "2018 — 2021",
-        "description": "Studied software development, web technologies, databases, networking, and human-computer interaction, with a final-year web application project."
-      },
-      {
+        "id": "master-of-ai",
         "degree": "Master of Artificial Intelligence",
         "college": "Australian Technology University",
         "period": "2022 — 2024",
-        "description": "Focused on machine learning, deep learning, natural-language processing, computer vision, and the responsible design of AI-powered systems."
+        "level": "Postgraduate",
+        "description": "Focused on machine learning, deep learning, natural-language processing, computer vision, and the responsible design of AI-powered systems.",
+        "subjects": ["Machine learning", "Deep learning", "Natural-language processing", "Computer vision", "Responsible AI"],
+        "icon": "BrainCircuit",
+        "accent": "lime"
+      },
+      {
+        "id": "bachelor-of-it",
+        "degree": "Bachelor of Information Technology",
+        "college": "Melbourne Institute of Technology",
+        "period": "2018 — 2021",
+        "level": "Undergraduate",
+        "description": "Studied software development, web technologies, databases, networking, and human-computer interaction, with a final-year web application project.",
+        "subjects": ["Software development", "Web technologies", "Databases", "Networking", "Human-computer interaction"],
+        "icon": "Laptop",
+        "accent": "coral"
+      }
+    ]
+  },
+
+  "certifications": {
+    "eyebrow": "Certifications",
+    "heading": ["Still learning,", { "text": "always.", "style": "emphasis" }],
+    "intro": "Short courses and certifications that keep my skills current across web development and artificial intelligence.",
+    "listLabel": "Certifications",
+    "countLabel": "certificates",
+    "items": [
+      {
+        "title": "Azure Machine Learning",
+        "year": 2026,
+        "description": "Training, deploying and managing machine-learning models on Microsoft Azure."
+      },
+      {
+        "title": "Machine Learning with Python",
+        "year": 2025,
+        "description": "Building, evaluating and tuning machine-learning models in Python."
+      },
+      {
+        "title": "Deep Learning Fundamentals",
+        "year": 2025,
+        "description": "Neural networks, training techniques and the foundations of modern deep learning."
+      },
+      {
+        "title": "React Development Fundamentals",
+        "year": 2024,
+        "description": "Components, state, hooks and patterns for building modern React interfaces."
       }
     ]
   },
 
   "contact": {
-    "eyebrow": "05 / Get in touch",
+    "pageHref": "/contact",
+    "number": "05",
+    "eyebrow": "Get in touch",
     "heading": ["Have an idea?", [{ "text": "Let’s make it real.", "style": "emphasis" }]],
     "intro": "Tell me what you’re building, what you need, or simply say hello. I’d love to hear from you.",
     "form": {
@@ -228,11 +445,31 @@
     }
   },
 
+  "socials": [
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "handle": "@yourname",
+      "description": "Code, experiments and open-source work.",
+      "url": "https://github.com/"
+    },
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/yourname",
+      "description": "Career history, roles and recommendations.",
+      "url": "https://linkedin.com/"
+    },
+    {
+      "platform": "twitter",
+      "label": "X (Twitter)",
+      "handle": "@yourname",
+      "description": "Works in progress and quick thoughts.",
+      "url": "https://x.com/"
+    }
+  ],
+
   "footer": {
-    "tagline": "Designed & built with care.",
-    "socials": [
-      { "platform": "github", "label": "GitHub", "url": "https://github.com/" },
-      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/" }
-    ]
+    "tagline": "Designed & built with care."
   }
 }

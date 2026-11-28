@@ -17,6 +17,15 @@ export const getProfile = () => data.profile
 /** Header navigation links and the call-to-action button. */
 export const getNavigation = () => data.navigation
 
+/** Title of the page at `href` (e.g. "/work" → "Work"), from the `pages` block, or undefined. */
+export const getPageTitle = (href) => data.pages[href.replace(/^\//, '')]?.title
+
+/**
+ * Copy for a standalone page (document title and page hero), keyed by page id
+ * as listed under `pages` in portfolio.json — e.g. getPage('contact').
+ */
+export const getPage = (id) => data.pages[id]
+
 /** Hero kicker, headline, intro text and the words around the spinning orbit. */
 export const getHero = () => data.hero
 
@@ -35,12 +44,37 @@ export const getProjects = () => data.projects.items
 /** Filter buttons: the "All" label followed by each project category. */
 export const getProjectCategories = () => [data.projects.allCategoryLabel, ...data.projects.categories]
 
-/** Projects belonging to `category`; the "All" label returns every project. */
-export const getProjectsByCategory = (category) => (
-  category === data.projects.allCategoryLabel
-    ? data.projects.items
-    : data.projects.items.filter((project) => project.category === category)
+
+/** Filter buttons for project status: "Ongoing", "Completed". */
+export const getProjectStatusFilters = () => [data.projects.statusLabels.ongoing, data.projects.statusLabels.completed]
+
+/** What to show for a project's date: its completion year if completed, otherwise "Ongoing". */
+export const getProjectYearLabel = (project) => (
+  project.completed ? String(project.completionYear) : data.projects.statusLabels.ongoing
 )
+
+/** Ongoing projects first, then completed ones by completion year, newest first (ties keep file order). */
+const latestFirst = (projects) => [...projects].sort((a, b) => (
+  Number(a.completed) - Number(b.completed) || (b.completionYear ?? 0) - (a.completionYear ?? 0)
+))
+
+/**
+ * Projects matching a filter button, latest first: "All", a category (e.g. "ML / AI"),
+ * or a status ("Ongoing" / "Completed").
+ */
+export const getProjectsByFilter = (filter) => {
+  const { allCategoryLabel, statusLabels, items } = data.projects
+  // Pick the projects for the filter, then sort them.
+  let matches
+  if (filter === allCategoryLabel) matches = items
+  else if (filter === statusLabels.ongoing) matches = items.filter((project) => !project.completed)
+  else if (filter === statusLabels.completed) matches = items.filter((project) => project.completed)
+  else matches = items.filter((project) => project.category === filter)
+  return latestFirst(matches)
+}
+
+/** The `count` most recent projects (same order as the Work page: ongoing first, then newest). */
+export const getRecentProjects = (count) => getProjectsByFilter(data.projects.allCategoryLabel).slice(0, count)
 
 /** About section copy, stamp text and résumé link settings. */
 export const getAbout = () => data.about
@@ -48,14 +82,27 @@ export const getAbout = () => data.about
 /** "What I bring" skills list. */
 export const getSkills = () => data.skills
 
-/** Experience section copy and the list of roles. */
+/** Experience section copy and the list of roles (most recent first, as ordered in portfolio.json). */
 export const getExperience = () => data.experience
 
-/** Education section copy and the list of qualifications. */
+/** Education section copy and the list of qualifications (most recent first, as ordered in portfolio.json). */
 export const getEducation = () => data.education
+
+/**
+ * Certifications section copy and the list of certifications, most recent first.
+ * Sorted by `year` here so new entries can be added to portfolio.json in any order;
+ * certifications from the same year keep their order from the file.
+ */
+export const getCertifications = () => ({
+  ...data.certifications,
+  items: [...data.certifications.items].sort((a, b) => b.year - a.year),
+})
 
 /** Contact section copy and contact form labels. */
 export const getContact = () => data.contact
 
-/** Footer tagline and social links. */
+/** Footer tagline. */
 export const getFooter = () => data.footer
+
+/** Social profiles (GitHub, LinkedIn, X…), shown in the footer and on the Contact page. */
+export const getSocials = () => data.socials

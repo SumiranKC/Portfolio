@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// The content file that also provides the page title / meta tags.
 const dataFile = new URL('./src/data/portfolio.json', import.meta.url)
 
+// Make text safe to insert into HTML attributes.
 const escapeHtml = (value) => String(value)
   .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
@@ -25,6 +27,7 @@ function portfolioMeta() {
   }
 }
 
+// Vite setup: React support + the meta-tag plugin above.
 export default defineConfig({
   plugins: [react(), portfolioMeta()],
 })

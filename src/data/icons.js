@@ -6,9 +6,13 @@
  * To use a new icon: import it from lucide-react and add it to `icons`.
  * Icons are imported one by one (not `import * as`) so the bundle stays small.
  */
-import { BrainCircuit, Brush, Code2, Layers3, Sparkles } from 'lucide-react'
+import {
+  BrainCircuit, Brush, Code2, Laptop, Layers3, MonitorSmartphone, Sparkles, Sprout,
+} from 'lucide-react'
 
-const icons = { BrainCircuit, Brush, Code2, Layers3, Sparkles }
+const icons = {
+  BrainCircuit, Brush, Code2, Laptop, Layers3, MonitorSmartphone, Sparkles, Sprout,
+}
 
 const FALLBACK_ICON = Sparkles
 const warned = new Set()
